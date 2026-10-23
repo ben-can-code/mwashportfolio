@@ -230,7 +230,7 @@ export const projects: Project[] = [
       "Planned savings and linked-account features",
       "Additional transaction verification"
     ],
-    image: "/images/projects/i-pato/onboarding.jfif",
+    image: "/images/projects/i-pato/onboarding.jpg",
     githubUrl: "https://github.com/ben-can-code/i-pato-",
     category: "mobile"
   },
