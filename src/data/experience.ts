@@ -22,6 +22,30 @@ export interface Experience {
 
 export const experienceData: Experience[] = [
   {
+    id: "kenya-leather-development-council-ict-support",
+    company: "Kenya Leather Development Council",
+    role: "ICT Support Officer Attaché",
+    duration: "Dates not provided",
+    location: "Kenya",
+    description:
+      "Supported the Council's ICT operations, equipment, information systems, and staff.",
+    achievements: [
+      "Installed, configured, and maintained computers, printers, and ICT equipment",
+      "Provided technical support to staff and resolved hardware, software, and network issues",
+      "Supported information systems, user accounts, data security, and backup procedures",
+      "Maintained ICT equipment registers and documented faults, repairs, and maintenance",
+      "Assisted with website updates, database management, and staff training on computer applications",
+    ],
+    technologies: [
+      "ICT Support",
+      "Hardware Maintenance",
+      "Network Troubleshooting",
+      "Information Systems",
+      "Database Management",
+    ],
+    type: "internship",
+  },
+  {
     id: "microsoft-geotek-intern",
     company: "Microsoft x Geotek",
     role: "Product Development & Testing Intern",

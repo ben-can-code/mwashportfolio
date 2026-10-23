@@ -65,6 +65,14 @@ export function Experience() {
                   </p>
                 )}
 
+                {exp.achievements.length > 0 && (
+                  <ul className="mb-4 list-disc space-y-2 pl-5 text-sm text-muted-foreground">
+                    {exp.achievements.map((achievement) => (
+                      <li key={achievement}>{achievement}</li>
+                    ))}
+                  </ul>
+                )}
+
                 {exp.technologies?.length > 0 && (
                   <div className="flex flex-wrap gap-2">
                     {exp.technologies.map((tech) => (
