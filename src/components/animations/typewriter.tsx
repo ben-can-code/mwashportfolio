@@ -23,6 +23,13 @@ export function Typewriter({
 
   useEffect(() => {
     const word = words[currentWordIndex];
+
+    if (typeof word !== "string") {
+      setCurrentText("");
+      setCurrentWordIndex(0);
+      setIsDeleting(false);
+      return;
+    }
     
     const timeout = setTimeout(() => {
       if (!isDeleting) {

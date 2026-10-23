@@ -1,4 +1,4 @@
-// Projects data from Ujjwal's portfolio
+// Portfolio project showcase data.
 
 export interface Project {
   id: string;
@@ -10,7 +10,7 @@ export interface Project {
   image: string;
   demoUrl?: string;
   githubUrl?: string;
-  category: "mobile" | "web" | "blockchain" | "ai";
+  category: "mobile" | "web" | "ai";
 }
 
 export const projects: Project[] = [
@@ -131,5 +131,192 @@ export const projects: Project[] = [
     image:"/images/student-result-analyzer/result.webp",
     githubUrl: "",
     category: "ai"
+  },
+  {
+    id: "akilix-ai",
+    title: "AKILIX AI — Natural Language Programming Ecosystem",
+    description:
+      "An AI and NLP project exploring natural-language processing and language-based programming, with intelligent text interaction and chatbot capabilities.",
+    longDescription:
+      "AKILIX AI explores natural-language processing and language-based programming features, including intelligent text interaction and chatbot capabilities.",
+    technologies: ["Python", "AI", "Natural Language Processing"],
+    features: [
+      "Natural-language processing experiments",
+      "Language-based programming features",
+      "Intelligent text interaction and chatbot capabilities"
+    ],
+    image: "",
+    githubUrl: "https://github.com/ben-can-code/akilix",
+    category: "ai"
+  },
+  {
+    id: "benz-online-banking",
+    title: "Benz Online Banking — Digital Banking System",
+    description:
+      "A digital banking application concept focused on banking interfaces and financial transaction workflows.",
+    longDescription:
+      "Benz Online Banking brings digital banking services into a web-based experience, with a focus on banking interfaces and financial transaction workflows.",
+    technologies: ["Web App", "Digital Banking", "Financial Workflows"],
+    features: [
+      "Web-based banking experience",
+      "Banking interface concept",
+      "Financial transaction workflows"
+    ],
+    image: "",
+    githubUrl: "https://github.com/ben-can-code/benz-online-banking",
+    category: "web"
+  },
+  {
+    id: "codealpha-flashcard-quiz",
+    title: "CodeAlpha Flashcard Quiz — Mobile App",
+    description:
+      "A mobile flashcard and quiz app for practicing questions, testing knowledge, and self-assessment.",
+    longDescription:
+      "CodeAlpha Flashcard Quiz is a mobile learning application that helps users practise questions, test their knowledge, and improve through interactive flashcards and quizzes.",
+    technologies: ["Mobile App", "Flashcards", "Quizzes"],
+    features: [
+      "Interactive flashcards",
+      "Knowledge-check quizzes",
+      "Self-assessment for independent learning"
+    ],
+    image: "",
+    githubUrl: "https://github.com/ben-can-code/CodeAlpha_FlashcardQuizApp",
+    category: "mobile"
+  },
+  {
+    id: "quotespark",
+    title: "QuoteSpark — Inspirational Quotes Mobile App",
+    description:
+      "A mobile app for discovering daily inspirational quotes and sharing positive messages.",
+    longDescription:
+      "QuoteSpark presents inspirational quotes in an engaging mobile experience, with a focus on daily motivation and shareable positive messages.",
+    technologies: ["Mobile App", "React Native", "Expo"],
+    features: [
+      "Inspirational quotes in a mobile-friendly experience",
+      "Daily motivation",
+      "Shareable positive messages"
+    ],
+    image: "",
+    githubUrl: "https://github.com/ben-can-code/CodeAlpha_QuoteSpark",
+    category: "mobile"
+  },
+  {
+    id: "gpt2-text-generator",
+    title: "GPT-2 Text Generator",
+    description:
+      "A machine-learning project exploring automated text generation with the GPT-2 language model.",
+    longDescription:
+      "GPT-2 Text Generator explores generative AI by producing coherent text from an input prompt using the GPT-2 language model.",
+    technologies: ["Python", "GPT-2", "Hugging Face Transformers"],
+    features: [
+      "Generates text from an input prompt",
+      "Explores GPT-2 language model capabilities",
+      "Demonstrates generative AI text output"
+    ],
+    image: "",
+    githubUrl: "https://github.com/ben-can-code/gpt2-text-generator",
+    category: "ai"
+  },
+  {
+    id: "i-pato",
+    title: "I-Pato — Mobile FinTech and Digital Payments",
+    description:
+      "A mobile finance app concept for convenient digital services, including planned payments, savings, linked accounts, and transaction verification.",
+    longDescription:
+      "I-Pato is a mobile finance application concept focused on digital financial services. Planned capabilities include payments, savings, linked accounts, and additional transaction verification.",
+    technologies: ["React Native", "Expo", "Firebase", "JavaScript / TypeScript"],
+    features: [
+      "Planned digital payment capabilities",
+      "Planned savings and linked-account features",
+      "Additional transaction verification"
+    ],
+    image: "/images/projects/i-pato/onboarding.jfif",
+    githubUrl: "https://github.com/ben-can-code/i-pato-",
+    category: "mobile"
+  },
+  {
+    id: "nexabank",
+    title: "NexaBank — Spring Boot Banking Application",
+    description:
+      "A full-stack banking application with customer accounts, transfers, and transaction history.",
+    longDescription:
+      "NexaBank demonstrates full-stack banking workflows, including customer registration and authentication, role-based access, account management, transfers, and transaction history.",
+    technologies: [
+      "Java",
+      "Spring Boot",
+      "Spring Security",
+      "Spring Data JPA",
+      "Hibernate",
+      "H2 Database"
+    ],
+    features: [
+      "Customer registration and authentication",
+      "Role-based access and account management",
+      "Transfers and transaction history"
+    ],
+    image: "/images/projects/javabanking/customer-dashboard.png",
+    githubUrl: "https://github.com/ben-can-code/javabanking",
+    category: "web"
+  },
+  {
+    id: "jezz-bakery",
+    title: "Jezz Bakery — Bakery Website",
+    description:
+      "A bakery website for showcasing products and helping customers browse the bakery's offerings.",
+    longDescription:
+      "Jezz Bakery establishes an online presence for a bakery, focusing on product presentation and straightforward customer browsing.",
+    technologies: ["Website", "Product Showcase"],
+    features: [
+      "Bakery product presentation",
+      "Online business presence",
+      "Customer product browsing"
+    ],
+    image: "/images/projects/jezz-bakery/products.png",
+    githubUrl: "https://github.com/ben-can-code/jezz-bakery",
+    category: "web"
+  },
+  {
+    id: "nlp-work",
+    title: "NLP Work — Natural Language Processing Projects",
+    description:
+      "A collection of practical projects exploring computational approaches to text and language.",
+    longDescription:
+      "NLP Work brings together practical natural-language processing exercises and projects exploring computational approaches to text and language.",
+    technologies: ["Python", "Natural Language Processing"],
+    features: [
+      "Practical NLP exercises",
+      "Computational text and language exploration",
+      "Foundational language-technology examples"
+    ],
+    image: "",
+    githubUrl: "https://github.com/ben-can-code/NLP-WORK",
+    category: "ai"
+  },
+  {
+    id: "smart-kilimo",
+    title: "Smart Kilimo — Intelligent Agricultural Ecosystem",
+    description:
+      "A private AI-enabled agricultural ecosystem connecting Kenyan farmers, buyers, and suppliers.",
+    longDescription:
+      "Smart Kilimo is a private agricultural marketplace concept combining crop trading, market insights, crop-price prediction, and AI-assisted plant disease identification to help farmers improve market access and make informed decisions.",
+    technologies: [
+      "React",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Python",
+      "TensorFlow"
+    ],
+    features: [
+      "Digital marketplace connecting farmers, buyers, and suppliers",
+      "Agricultural market insights and crop-price prediction",
+      "AI-assisted plant disease identification"
+    ],
+    image: "",
+    category: "web"
   }
 ];
+
+export const projectsWithImagesFirst = [...projects].sort(
+  (first, second) => Number(Boolean(second.image)) - Number(Boolean(first.image)),
+);

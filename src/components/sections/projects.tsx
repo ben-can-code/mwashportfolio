@@ -3,9 +3,9 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
-import { projects } from "@/data/projects";
+import { projectsWithImagesFirst } from "@/data/projects";
 import { ANIMATION_VARIANTS } from "@/lib/constants";
-import { ExternalLink, Github, Smartphone, Globe, Link2, Brain } from "lucide-react";
+import { ExternalLink, Github, Smartphone, Globe, Brain } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { LavenderBadge } from "@/components/ui/lavender-badge";
@@ -13,7 +13,6 @@ import { LavenderBadge } from "@/components/ui/lavender-badge";
 const categoryIcons: Record<string, React.ReactNode> = {
   mobile: <Smartphone className="h-4 w-4" />,
   web: <Globe className="h-4 w-4" />,
-  blockchain: <Link2 className="h-4 w-4" />,
   ai: <Brain className="h-4 w-4" />,
 };
 
@@ -21,14 +20,13 @@ export function Projects() {
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   
   const filteredProjects = selectedCategory === "all" 
-    ? projects 
-    : projects.filter(project => project.category === selectedCategory);
+    ? projectsWithImagesFirst
+    : projectsWithImagesFirst.filter(project => project.category === selectedCategory);
 
   const categories = [
     { value: "all", label: "All Projects" },
     { value: "mobile", label: "Mobile" },
     { value: "web", label: "Web" },
-    { value: "blockchain", label: "Blockchain" },
     { value: "ai", label: "AI" },
   ];
 
@@ -47,8 +45,8 @@ export function Projects() {
             Featured <span className="gradient-text">Projects</span>
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Showcasing innovative solutions from mobile apps to blockchain
-            implementations, each project demonstrates real-world impact.
+            Explore mobile apps, web platforms, and AI projects built to solve
+            practical problems.
           </p>
         </motion.div>
 

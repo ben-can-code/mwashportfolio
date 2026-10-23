@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
@@ -14,7 +14,7 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
+  const lastScrollY = useRef(0);
   const [mounted, setMounted] = useState(false);
   const pathname = usePathname();
 
@@ -27,17 +27,17 @@ export function Navbar() {
       const currentScrollY = window.scrollY;
       
       // Determine scroll direction and toggle navbar visibility
-      if (currentScrollY > lastScrollY && currentScrollY > 100) {
-        setIsVisible(false); // Hide when scrolling down
-      } else {
-        setIsVisible(true); // Show when scrolling up or at top
-      }
+      const shouldShow = currentScrollY <= lastScrollY.current || currentScrollY <= 100;
+      setIsVisible((visible) => visible === shouldShow ? visible : shouldShow);
       
       // Update scroll state for shadows and backdrop
-      setIsScrolled(currentScrollY > 20);
+      const shouldShowBackdrop = currentScrollY > 20;
+      setIsScrolled((scrolled) =>
+        scrolled === shouldShowBackdrop ? scrolled : shouldShowBackdrop
+      );
       
       // Update last scroll position
-      setLastScrollY(currentScrollY);
+      lastScrollY.current = currentScrollY;
     };
 
     // Set initial state
@@ -49,7 +49,7 @@ export function Navbar() {
     return () => {
       window.removeEventListener("scroll", handleScroll);
     };
-  }, [lastScrollY]);
+  }, []);
   // Navbar container variants for animations
   const navbarVariants = {
     hidden: { 

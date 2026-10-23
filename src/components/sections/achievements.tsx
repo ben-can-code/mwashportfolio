@@ -1,6 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { animate, motion, useInView, useMotionValue, useTransform } from "framer-motion";
+import { useEffect, useRef } from "react";
 import { achievementsData } from "@/data/achievements";
 import { ANIMATION_VARIANTS } from "@/lib/constants";
 import { Award, Users, TrendingUp } from "lucide-react";
@@ -79,21 +80,46 @@ export function Achievements() {
         >
           <div className="p-6 rounded-lg bg-primary/5 border border-primary/20">
             <Users className="h-8 w-8 text-primary mx-auto mb-2" />
-            <p className="text-3xl font-bold gradient-text">15+</p>
+            <AnimatedStat value={15} suffix="+" />
             <p className="text-sm text-muted-foreground">Developers Mentored</p>
           </div>
           <div className="p-6 rounded-lg bg-primary/5 border border-primary/20">
             <TrendingUp className="h-8 w-8 text-primary mx-auto mb-2" />
-            <p className="text-3xl font-bold gradient-text">60%</p>
+            <AnimatedStat value={60} suffix="%" />
             <p className="text-sm text-muted-foreground">Skill Improvement</p>
           </div>
           <div className="p-6 rounded-lg bg-primary/5 border border-primary/20">
         <Award className="h-8 w-8 text-primary mx-auto mb-2" />
-            <p className="text-3xl font-bold gradient-text">30%</p>
+            <AnimatedStat value={30} suffix="%" />
             <p className="text-sm text-muted-foreground">Performance Boost</p>
           </div>
         </motion.div>
       </div>
     </section>
+  );
+}
+
+function AnimatedStat({ value, suffix }: { value: number; suffix: string }) {
+  const ref = useRef<HTMLParagraphElement>(null);
+  const isInView = useInView(ref, { once: true, amount: 0.5 });
+  const count = useMotionValue(0);
+  const roundedCount = useTransform(count, Math.round);
+
+  useEffect(() => {
+    if (!isInView) return;
+
+    const controls = animate(count, value, {
+      duration: 1.5,
+      ease: "easeOut",
+    });
+
+    return controls.stop;
+  }, [count, isInView, value]);
+
+  return (
+    <p ref={ref} className="text-3xl font-bold gradient-text">
+      <motion.span>{roundedCount}</motion.span>
+      {suffix}
+    </p>
   );
 }

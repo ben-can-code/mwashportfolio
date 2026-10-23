@@ -62,14 +62,13 @@ export function Hero() {
             transition={{ duration: 0.6, delay: 0.4 }}
             className="text-xl md:text-2xl text-muted-foreground mb-8"
           >
-            
             <span className="block mt-2">
-              <Typewriter 
+              <Typewriter
                 words={[
-                  "Frontend Developer",
-                  "Cyber security enthusiast",
-                  "Problem Solver",
-                  "Tech Innovator"
+                "Software Engineer",
+                "Full-Stack Developer",
+                "AI & Machine Learning Enthusiast",
+                "IT Support Specialist",
                 ]}
                 className="text-primary font-semibold"
               />

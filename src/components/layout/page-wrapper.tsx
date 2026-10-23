@@ -14,27 +14,22 @@ export function PageWrapper({ children }: { children: React.ReactNode }) {
     if (previousPathname.current !== pathname) {
       setIsReady(false);
       
-      // Force cleanup of any existing 3D contexts
-      const canvases = document.querySelectorAll('canvas');
-      canvases.forEach(canvas => {
-        const gl = canvas.getContext('webgl') || canvas.getContext('webgl2');
-        if (gl) {
-          gl.getExtension('WEBGL_lose_context')?.loseContext();
-        }
-      });
-
-      // Small delay to ensure cleanup
-      const timer = setTimeout(() => {
-        window.scrollTo(0, 0);
-        setIsReady(true);
-        previousPathname.current = pathname;
-      }, 100);
-
-      return () => clearTimeout(timer);
+      window.scrollTo(0, 0);
+      setIsReady(true);
+      previousPathname.current = pathname;
     } else {
       setIsReady(true);
     }
   }, [pathname]);
+
+  useEffect(() => {
+    if (!isReady || !window.location.hash) {
+      return;
+    }
+
+    const targetId = decodeURIComponent(window.location.hash.slice(1));
+    document.getElementById(targetId)?.scrollIntoView();
+  }, [isReady, pathname]);
 
   if (!isReady) {
     return (
@@ -45,13 +40,13 @@ export function PageWrapper({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <AnimatePresence mode="wait">
+    <AnimatePresence mode="sync">
       <motion.div
         key={pathname}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        transition={{ duration: 0.3 }}
+        transition={{ duration: 0.15 }}
         className="min-h-screen"
       >
         {children}

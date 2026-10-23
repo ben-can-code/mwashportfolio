@@ -1,24 +1,23 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Link from "next/link";
 import { ArrowUpRight, Sparkles, Cpu, Code2 } from "lucide-react";
+import Image from "next/image";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ShootingStars } from "@/components/ui/shooting-stars";
 import { StarsBackground } from "@/components/ui/stars-background";
 
-import { projects as allProjects, type Project } from "@/data/projects";
+import { projectsWithImagesFirst, type Project } from "@/data/projects";
 
 const CATEGORY_LABEL: Record<Project["category"], string> = {
   web: "Web App",
   mobile: "Mobile App",
-  blockchain: "Blockchain",
   ai: "AI / Data",
 };
 
 export function FeaturedProjects() {
-  const projects = allProjects;
+  const projects = projectsWithImagesFirst;
 
   return (
     <section
@@ -56,15 +55,11 @@ export function FeaturedProjects() {
               Featured <span className="text-zinc-400">Projects</span>
             </h2>
             <p className="mt-3 max-w-xl text-sm md:text-base text-zinc-400">
-              Frontend-focused projects where I craft{" "}
+              A selection of mobile, web, and AI projects built to solve{" "}
               <span className="font-semibold text-zinc-100">
-                interactive, scalable UI
+                practical problems
               </span>{" "}
-              with{" "}
-              <span className="font-semibold text-zinc-100">
-                clean design systems
-              </span>{" "}
-              and smooth user flows — from portfolios to full-scale platforms.
+              across different areas of technology.
             </p>
           </div>
 
@@ -96,13 +91,24 @@ export function FeaturedProjects() {
               <div className="absolute -inset-[1px] rounded-2xl bg-[conic-gradient(from_140deg,_rgba(244,244,245,0.16),_rgba(39,39,42,0.2),_rgba(148,163,184,0.35),_rgba(244,244,245,0.16))] opacity-0 blur-[1px] transition-opacity duration-300 group-hover:opacity-100" />
 
               <Card className="relative z-10 h-full rounded-2xl border border-zinc-800/80 bg-zinc-950/80 text-white shadow-[0_18px_45px_rgba(0,0,0,0.7)] backdrop-blur-md transition-transform duration-300 group-hover:-translate-y-1">
+                {project.image && (
+                  <div className="relative h-48 overflow-hidden rounded-t-2xl border-b border-zinc-800">
+                    <Image
+                      src={project.image}
+                      alt={`${project.title} screenshot`}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      className="object-cover transition-transform duration-300 group-hover:scale-105"
+                    />
+                  </div>
+                )}
                 <CardHeader className="pb-3">
                   <div className="flex items-start justify-between gap-2">
                     <div className="space-y-1">
-                      <CardTitle className="text-base md:text-lg font-semibold">
+                      <CardTitle className="text-base font-semibold leading-snug">
                         {project.title}
                       </CardTitle>
-                      <p className="text-xs md:text-sm text-zinc-400">
+                      <p className="text-sm leading-relaxed text-zinc-400">
                         {project.description}
                       </p>
                     </div>
@@ -138,7 +144,7 @@ export function FeaturedProjects() {
                     )}
                   </div>
 
-                  <ul className="space-y-1.5 text-xs text-zinc-300">
+                  <ul className="space-y-1.5 text-sm leading-relaxed text-zinc-300">
                     {project.features.slice(0, 3).map((feature) => (
                       <li key={feature} className="flex gap-2">
                         <span className="mt-[3px] h-[3px] w-[3px] rounded-full bg-zinc-400" />
@@ -154,26 +160,26 @@ export function FeaturedProjects() {
 
                     <div className="flex items-center gap-3">
                       {project.demoUrl && (
-                        <Link
+                        <a
                           href={project.demoUrl}
                           target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex items-center gap-1 text-[11px] font-medium text-zinc-100 hover:text-white"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-sm font-medium text-zinc-100 hover:text-white"
                         >
                           Live Demo
                           <ArrowUpRight className="h-3.5 w-3.5" />
-                        </Link>
+                        </a>
                       )}
                       {project.githubUrl && (
-                        <Link
+                        <a
                           href={project.githubUrl}
                           target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex items-center gap-1 text-[11px] font-medium text-zinc-400 hover:text-zinc-100"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-sm font-medium text-zinc-400 hover:text-zinc-100"
                         >
                           Code
                           <ArrowUpRight className="h-3.5 w-3.5" />
-                        </Link>
+                        </a>
                       )}
                     </div>
                   </div>

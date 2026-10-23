@@ -6,6 +6,7 @@ import type { WebpackConfigContext } from 'next/dist/server/config-shared';
 /** @type {import('next').NextConfig} */
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  outputFileTracingRoot: path.resolve(__dirname),
   images: {
     domains: ['localhost'],
     formats: ['image/avif', 'image/webp'],

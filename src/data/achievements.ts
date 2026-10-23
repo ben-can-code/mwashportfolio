@@ -11,18 +11,18 @@ export interface Achievement {
 
 export const achievementsData: Achievement[] = [
   {
-    id: "coders-circle",
-    title: "Co-Founder",
-    organization: "Coders Circle",
-    description: "Built and scaled a growing tech community focused on coding culture, collaboration, and peer learning.",
+    id: "smart-kilimo",
+    title: "Founder & Developer",
+    organization: "Smart Kilimo",
+    description:
+      "Founded and developed Smart Kilimo, an AI-powered agricultural technology ecosystem designed to connect farmers, buyers, and agricultural suppliers. Its vision combines agricultural commerce, data-driven insights, and accessible technology to help farmers make informed decisions and strengthen connections across the agricultural value chain in Kenya and beyond.",
     impact: [
-      "Created a tech community of 1500+ students and developers",
-      "Organized tech sessions, networking events, and collaborative coding spaces",
-      "Encouraged open-source contributions and project-based learning",
-      "Built leadership and community engagement initiatives"
+      "Designed an integrated ecosystem for agricultural trade and market information",
+      "Designed to incorporate AI, machine learning, NLP, crop disease detection, and market-price prediction",
+      "Modular architecture supports specialized agricultural applications and training modules",
+      "Aims to make agricultural tools and data-driven insights more accessible to farmers",
     ],
-    
-  }
+  },
 ];
 
 // Education data
@@ -44,4 +44,3 @@ export const educationData: Education[] = [
     location: "Thika, Kenya",
   },
 ];
-

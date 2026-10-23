@@ -2,11 +2,19 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
+import { Sprout } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { ShootingStars } from "@/components/ui/shooting-stars";
 import { StarsBackground } from "@/components/ui/stars-background";
 
 const achievements = [
+  {
+    icon: () => <Sprout className="h-7 w-7 text-green-400" aria-hidden="true" />,
+    title: "Founder & Developer of Smart Kilimo",
+    description:
+      "Founded and developed Smart Kilimo, an AI-powered agricultural technology ecosystem designed to connect farmers, buyers, and suppliers. Its integrated vision brings together agricultural commerce, market insights, and intelligent tools to support informed decisions.",
+    metric: "AI • Agriculture • Market Access",
+  },
   {
     icon: () => (
       <Image
